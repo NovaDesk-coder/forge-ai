@@ -1,0 +1,6 @@
+node_modules/
+.env
+forge.sqlite
+forge.sqlite-shm
+forge.sqlite-wal
+.DS_Store
