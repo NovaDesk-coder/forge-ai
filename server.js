@@ -152,4 +152,5 @@ app.get('/admin',adminAuth,(req,res)=>{
 app.get('/api/health',(req,res)=>res.json({ok:true,services:{openai:!!openai,email:!!resend,stripe:!!stripe,googleCalendar:!!calendarAuth,twilio:!!(process.env.TWILIO_ACCOUNT_SID&&process.env.TWILIO_AUTH_TOKEN)}}));
 const port=process.env.PORT||3000;app.get('/dashboard', (req, res) => {
   res.sendFile(path.join(__dirname, 'dashboard.html'));
+  app.get('/dashboard', (req, res) => {
 });app.listen(port,()=>console.log(`FORGE AI server listening on ${port}`));
