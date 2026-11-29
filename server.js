@@ -35,6 +35,17 @@ app.post('/api/stripe/webhook', express.raw({type:'application/json'}), async (r
 app.use(express.urlencoded({extended:true}));
 app.use(express.json({limit:'1mb'}));
 app.use(express.static(path.join(__dirname,'public')));
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+app.get('/styles.css', (req, res) => {
+  res.sendFile(path.join(__dirname, 'styles.css'));
+});
+
+app.get('/script.js', (req, res) => {
+  res.sendFile(path.join(__dirname, 'script.js'));
+});
 
 const db = new Database(process.env.DB_PATH || path.join(__dirname,'forge.sqlite'));
 db.exec(`CREATE TABLE IF NOT EXISTS leads(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT,business TEXT,email TEXT,phone TEXT,trade TEXT,message TEXT,source TEXT,status TEXT DEFAULT 'new',created_at TEXT);
